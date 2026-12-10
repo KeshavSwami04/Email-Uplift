@@ -51,8 +51,6 @@ def fit_s_learner(
 
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=random_state)
     pipe, grid = _make_clf_pipeline(model_type, include_treatment=True, random_state=random_state)
-    search = GridSearchCV(pipe, grid, cv=cv, scoring="neg_log_loss", n_jobs=-1)
-    # StratifiedKFold uses strat labels via split indices
     splits = list(cv.split(X_s, strat))
     search = GridSearchCV(pipe, grid, cv=splits, scoring="neg_log_loss", n_jobs=-1)
     search.fit(X_s, y_train)

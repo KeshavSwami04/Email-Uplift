@@ -27,8 +27,9 @@ This isolates **persuadable** customers whose visit probability actually increas
 3. **Leakage-Free Split:** Split the full 3-arm dataset 70/30 (`random_state=42`, stratified on `segment + visit`) **before** any arm selection (`44,800` train / `19,200` test).
 4. **Primary vs. Follow-Up Arm Selection:**
    - Primary analysis selected `Mens E-Mail` (`+7.663 pp` train visit lift vs `+4.528 pp` for `Womens E-Mail`) using training data only.
-   - After `Mens E-Mail` showed weak targeting on test, a follow-up analysis compared both arms on `train_all` only using 5×5 repeated stratified CV (`Womens` Qini `22.710 ± 5.109` vs `Mens` `2.568 ± 6.448`) and then evaluated `Womens E-Mail` once on its held-out test set without further tuning.
+   - **Exploratory follow-up disclosure:** After `Mens E-Mail` showed weak targeting on test, a follow-up analysis was prompted to compare both arms on `train_all` only using 5×5 repeated stratified CV (`Womens` Qini `22.710 ± 5.109` vs `Mens` `2.568 ± 6.448`), and then evaluated `Womens E-Mail` once on its held-out test set without further tuning. Because this follow-up was triggered after inspecting `Mens` test results and shares the same `6,392` `No E-Mail` test rows, it is an exploratory finding rather than an independent confirmatory experiment.
 5. **Preprocessing:** `StandardScaler` (`recency`, `history`) and `OneHotEncoder(handle_unknown="ignore")` (`zip_code`, `channel`) inside `sklearn` `ColumnTransformer` + `Pipeline`, fitted on training folds only.
+6. **Exploratory Benchmark vs. Final Model Selection:** Hyperparameters within each learner were tuned via 5-fold CV on training data only, while all 6 learner configurations are compared side-by-side on the test set as an exploratory benchmark. Accordingly, the top-scoring models below are the strongest observed test-set results, not proof of universal superiority.
 
 ## 5. Models Implemented
 - **S-Learner:** Single `LogisticRegression` or `RandomForestClassifier` with `treatment` as a feature.
