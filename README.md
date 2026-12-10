@@ -1,6 +1,6 @@
 # Who Should Get a Marketing Email? Uplift Modelling on the Hillstrom Experiment
 
-An end-to-end, leakage-free uplift modelling study on the 64,000-customer Hillstrom MineThatData email experiment, comparing S-, T-, and X-Learners (Logistic Regression and Random Forest) to determine when targeted emailing outperforms blanket or random sending.
+An uplift modelling study on the 64,000-customer Hillstrom MineThatData email experiment. The project compares S-, T-, and X-Learners to estimate incremental treatment effects and evaluate customer targeting strategies under different campaign budgets.
 
 ---
 
@@ -24,10 +24,10 @@ This isolates **persuadable** customers whose visit probability actually increas
 ## 4. Methodology and Experimental Design
 1. **Exploratory & SQL Analysis:** Audited schema/duplicates and ran 5 `sqlite3` queries; verified feature balance descriptively across all three arms (<1 pp max share difference).
 2. **Hypothesis Testing:** Implemented a two-proportion z-test (pooled SE for $z$, `math.erfc` for two-sided $p$, unpooled SE for 95% CIs) across 4 tests (`Mens` and `Womens` vs `No E-Mail` on `visit` and `conversion`) with Bonferroni correction ($\alpha = 0.0125$).
-3. **Leakage-Free Split:** Split the full 3-arm dataset 70/30 (`random_state=42`, stratified on `segment + visit`) **before** any arm selection (`44,800` train / `19,200` test).
+3. **Train/Test Split:** Split the full 3-arm dataset 70/30 (`random_state=42`, stratified on `segment + visit`) **before** any arm selection (`44,800` train / `19,200` test).
 4. **Primary vs. Follow-Up Arm Selection:**
    - Primary analysis selected `Mens E-Mail` (`+7.663 pp` train visit lift vs `+4.528 pp` for `Womens E-Mail`) using training data only.
-   - **Exploratory follow-up disclosure:** After `Mens E-Mail` showed weak targeting on test, a follow-up analysis was prompted to compare both arms on `train_all` only using 5×5 repeated stratified CV (`Womens` Qini `22.710 ± 5.109` vs `Mens` `2.568 ± 6.448`), and then evaluated `Womens E-Mail` once on its held-out test set without further tuning. Because this follow-up was triggered after inspecting `Mens` test results and shares the same `6,392` `No E-Mail` test rows, it is an exploratory finding rather than an independent confirmatory experiment.
+   - **Post-hoc exploratory follow-up:** After `Mens E-Mail` showed weak targeting on test, a follow-up analysis was initiated to compare both arms on `train_all` only using 5×5 repeated stratified CV (`Womens` Qini `22.710 ± 5.109` vs `Mens` `2.568 ± 6.448`), and then evaluated `Womens E-Mail` once on its held-out test set without further tuning. Because this follow-up was triggered after inspecting `Mens` test results and both comparisons share the same `6,392` `No E-Mail` test observations, it is post-hoc and exploratory and should not be treated as an independent confirmatory experiment.
 5. **Preprocessing:** `StandardScaler` (`recency`, `history`) and `OneHotEncoder(handle_unknown="ignore")` (`zip_code`, `channel`) inside `sklearn` `ColumnTransformer` + `Pipeline`, fitted on training folds only.
 6. **Exploratory Benchmark vs. Final Model Selection:** Hyperparameters within each learner were tuned via 5-fold CV on training data only, while all 6 learner configurations are compared side-by-side on the test set as an exploratory benchmark. Accordingly, the top-scoring models below are the strongest observed test-set results, not proof of universal superiority.
 
@@ -69,19 +69,21 @@ This isolates **persuadable** customers whose visit probability actually increas
 | Treat-All (100%) | 0.0000 | 0.00000 | 4.511 | 4.511 | 0.000 | [0.000, 0.000] |
 | Treat-None (0%) | 0.0000 | 0.00000 | 0.000 | 0.000 | -4.511 | N/A |
 
+**Reading the metrics:** **Qini Coef** summarizes ranking quality across all cutoffs relative to random targeting; **Top 30% Uplift** is the observed visit-rate lift in the top-ranked 30% of test customers; **Top 30% Diff** measures the gain over the overall test-set treatment uplift (`7.650 pp` for Men's, `4.511 pp` for Women's); and **Bootstrap 95% CI** reflects test-sample uncertainty around that difference with fixed model predictions. On Men's Email, `T-Learner (LR)` has the strongest observed test-set Qini (`33.7591`) and top-30% gain (`+2.528 pp`), while tree-based learners sit within the 200-run random band (`[-23.348, 26.048]`). On Women's Email, `X-Learner (LR/Ridge)` (`51.1118` Qini) and `T-Learner (RF)` (`50.2744` Qini, `+3.055 pp` top-30% gain) show the strongest observed test-set results above the 200-run random band (`[-20.387, 18.785]`), though this does not establish universal superiority over the other learners.
+
 ## 8. Important Visualizations
 ![Mens E-Mail Qini and Uplift Curves](figures/mens_qini_uplift_comparison.png)
 ![Womens E-Mail Qini and Uplift Curves](figures/womens_qini_uplift_comparison.png)
 
 ## 9. Business Interpretation
-- **Uncapped email volume:** Because `Mens E-Mail` raises visits broadly across customer segments (`+7.650 pp` average test lift), sending `Mens E-Mail` to 100% of customers generates the largest total visit volume (~978 incremental visits per 12,784 customers) if email sending cost is negligible.
-- **Constrained budget (20%–30%):** When send volume is capped due to email fatigue, unsubscribe risk, or campaign cost, `Womens E-Mail` exhibits stronger customer heterogeneity. Ranking `Womens E-Mail` customers with `X-Learner (LR/Ridge)` or `T-Learner (RF)` lifts the top-30% response from `4.511 pp` to `7.391 pp` / `7.567 pp` (about 1.6×–1.7× the average rate).
+- **Uncapped email volume:** Men's Email showed a higher average treatment effect (`+7.650 pp` on test), while the targeting models suggested relatively modest additional value from customer-level targeting. If email sending cost is negligible, sending `Mens E-Mail` broadly captures that higher average lift (~978 incremental visits per 12,784 customers).
+- **Constrained budget (20%–30%):** When send volume is capped due to email fatigue, unsubscribe risk, or campaign cost, ranking `Womens E-Mail` customers with `X-Learner (LR/Ridge)` or `T-Learner (RF)` yielded `7.391 pp` and `7.567 pp` observed uplift in the top 30% (versus `4.511 pp` overall).
 - **Why `visit` is an imperfect proxy:** Website visits do not measure gross margin, order value, or unsubscribe cost. Production deployment would require per-email cost, profit margin per conversion, and long-term customer retention tracking.
 
 ## 10. Limitations and Assumptions
 - **Historical dataset (2008):** Customer channel habits (`Phone`, `Web`, `Multichannel`) and email open/click behaviour from 2008 may not generalize directly to modern mobile-first email campaigns.
-- **Test-sample-only bootstrap:** Bootstrap CIs resample test rows with fixed model predictions and do not capture model-training variability.
-- **Shared control test arm in follow-up:** Both `Mens` and `Womens` evaluations share the same `6,392` `No E-Mail` test rows, and the `Womens` follow-up was triggered after inspecting `Mens` results.
+- **Test-sample-only bootstrap:** Bootstrap CIs resample test rows with fixed model predictions and do not capture model-training or hyperparameter-tuning variability.
+- **Exploratory model & arm selection:** Comparing 6 learner configurations on the test set is exploratory rather than nested single-model selection, and the post-hoc `Womens` follow-up was triggered after inspecting `Mens` test results and shares the same `6,392` `No E-Mail` test observations.
 - **Sparse conversion/spend:** Uplift was modelled on `visit` rather than `conversion` (~0.6%–1.3%) or `spend`.
 
 ## 11. How to Reproduce
