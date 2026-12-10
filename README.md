@@ -18,13 +18,29 @@ Marketing emails increase website visits, but sending emails to every customer m
 
 ## Results
 
+### Primary Analysis: Mens E-Mail vs No E-Mail (`N_test = 12,784`)
 | Model / Baseline | Qini Coefficient | Top 30% Uplift (pp) | Overall Uplift (pp) | Difference (pp) | Bootstrap 95% CI (pp) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Logistic Regression T-Learner | 33.7591 | 10.178 | 7.650 | +2.528 | [0.579, 4.648] |
 | Random Forest T-Learner | 3.1515 | 9.152 | 7.650 | +1.502 | [-0.423, 3.342] |
 | Random Score (`seed=42`) | 23.8609 | 9.796 | 7.650 | +2.146 | [0.316, 3.971] |
 
-Across 200 random rankings, the Qini coefficient has a mean of `0.226`, standard deviation `13.158`, and 2.5%–97.5% range `[-23.348, 26.048]`. Logistic Regression shows a modest ranking signal above the 95% random band, while Random Forest performs no better than random targeting.
+Across 200 random rankings on the `Mens E-Mail` test set, the Qini coefficient has a mean of `0.226`, standard deviation `13.158`, and 2.5%–97.5% range `[-23.348, 26.048]`. Logistic Regression shows a modest ranking signal above the 95% random band, while Random Forest performs no better than random targeting.
+
+### Follow-Up Analysis: Which Email Arm Can Be Targeted?
+This second analysis was added after the `Mens E-Mail` models showed weak targeting. Using `train_all` only with 5-fold CV repeated 5 times (stratified on `treatment + visit`), `Womens E-Mail vs No E-Mail` showed a clearly stronger targeting signal than `Mens E-Mail vs No E-Mail`:
+- `Mens E-Mail vs No E-Mail` CV Qini: `2.568 ± 6.448` (random: `-1.586 ± 6.893`, diff: `4.154 ± 10.068`)
+- `Womens E-Mail vs No E-Mail` CV Qini: `22.710 ± 5.109` (random: `-0.984 ± 5.766`, diff: `23.693 ± 7.499`)
+
+We then trained Logistic Regression and Random Forest T-learners on `Womens E-Mail vs No E-Mail` training rows (`29,885` rows) and evaluated once on the held-out `Womens E-Mail vs No E-Mail` test rows (`12,808` rows), with no further tuning after seeing test results:
+
+| Model / Baseline (`Womens E-Mail`) | Qini Coefficient | Top 30% Uplift (pp) | Overall Uplift (pp) | Difference (pp) | Bootstrap 95% CI (pp) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Logistic Regression T-Learner | 49.5452 | 5.543 | 4.511 | +1.031 | [-0.732, 2.875] |
+| Random Forest T-Learner | 50.2669 | 7.268 | 4.511 | +2.756 | [0.961, 4.455] |
+| Random Score (`seed=42`) | 11.3059 | 5.807 | 4.511 | +1.295 | [-0.374, 3.112] |
+
+Across 200 random rankings on the `Womens E-Mail` test set, the Qini coefficient has a mean of `-0.540`, standard deviation `10.260`, and 2.5%–97.5% range `[-20.387, 18.785]`. Both `Womens E-Mail` models clearly exceed the 95% random band (`49.55` and `50.27` vs `18.79`), and Random Forest achieves a statistically clear top-30% gain (`+2.756 pp`, 95% CI `[0.961, 4.455] pp`).
 
 ![Qini Curves on Test Set](figures/qini_curves.png)
 
