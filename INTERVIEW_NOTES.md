@@ -35,7 +35,7 @@
 ## 8. Key Findings & Business Meaning
 - Both emails significantly increased visits (`Mens`: `+7.659 pp`, `Womens`: `+4.523 pp`, Bonferroni $p < 0.001$).
 - `Mens E-Mail` is best for **broad/uncapped sending** (`+7.650 pp` test lift), where targeting models add little because uplift is fairly uniform.
-- `Womens E-Mail` shows **stronger heterogeneity**: X-Learner (`51.11` Qini) and Random Forest T-Learner (`50.27` Qini) beat the 95% random band (`[-20.39, +18.79]`) by >2.5× and raise top-30% lift from `4.511 pp` to `7.391 pp` / `7.268 pp`.
+- `Womens E-Mail` shows **stronger heterogeneity**: X-Learner (`51.11` Qini) and Random Forest T-Learner (`50.27` Qini) beat the 95% random band (`[-20.39, +18.79]`) by >2.5× and raise top-30% lift from `4.511 pp` to `7.391 pp` / `7.567 pp`.
 
 ## 9. Specific Implementation Interview Questions & Short Answers
 

@@ -3,26 +3,26 @@ S-Learner (LR),10,1280,6.335,81.1
 S-Learner (LR),20,2561,6.301,161.4
 S-Learner (LR),30,3842,6.136,235.7
 S-Learner (LR),50,6404,5.35,342.6
-S-Learner (RF),10,1280,5.609,71.8
-S-Learner (RF),20,2561,7.016,179.7
-S-Learner (RF),30,3842,6.873,264.1
-S-Learner (RF),50,6404,7.274,465.8
+S-Learner (RF),10,1280,5.673,72.6
+S-Learner (RF),20,2561,6.773,173.5
+S-Learner (RF),30,3842,7.456,286.5
+S-Learner (RF),50,6404,7.511,481.0
 T-Learner (LR),10,1280,8.542,109.3
 T-Learner (LR),20,2561,6.693,171.4
 T-Learner (LR),30,3842,5.543,213.0
 T-Learner (LR),50,6404,7.341,470.1
-T-Learner (RF),10,1280,5.913,75.7
-T-Learner (RF),20,2561,7.586,194.3
-T-Learner (RF),30,3842,7.268,279.2
-T-Learner (RF),50,6404,7.437,476.2
+T-Learner (RF),10,1280,7.111,91.0
+T-Learner (RF),20,2561,7.397,189.4
+T-Learner (RF),30,3842,7.567,290.7
+T-Learner (RF),50,6404,7.646,489.6
 X-Learner (LR/Ridge),10,1280,5.034,64.4
 X-Learner (LR/Ridge),20,2561,6.752,172.9
 X-Learner (LR/Ridge),30,3842,7.391,284.0
 X-Learner (LR/Ridge),50,6404,7.465,478.0
-X-Learner (RF),10,1280,4.067,52.1
-X-Learner (RF),20,2561,5.069,129.8
-X-Learner (RF),30,3842,5.471,210.2
-X-Learner (RF),50,6404,7.875,504.3
+X-Learner (RF),10,1280,3.712,47.5
+X-Learner (RF),20,2561,4.593,117.6
+X-Learner (RF),30,3842,5.589,214.7
+X-Learner (RF),50,6404,8.006,512.7
 Random Score (seed=42),10,1280,5.666,72.5
 Random Score (seed=42),20,2561,5.204,133.3
 Random Score (seed=42),30,3842,5.807,223.1

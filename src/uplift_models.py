@@ -11,16 +11,15 @@ from src.data_preprocessing import RANDOM_STATE, make_preprocessor
 
 LR_GRID = {"model__C": [0.01, 0.1, 1.0, 10.0]}
 RF_GRID = {
-    "model__n_estimators": [100, 200],
+    "model__n_estimators": [150],
     "model__max_depth": [5, 8],
-    "model__min_samples_split": [20, 50],
-    "model__min_samples_leaf": [50, 100, 200],
+    "model__min_samples_leaf": [50, 100],
 }
 RIDGE_GRID = {"model__alpha": [0.1, 1.0, 10.0, 100.0]}
 RF_REG_GRID = {
     "model__n_estimators": [150],
     "model__max_depth": [5, 8],
-    "model__min_samples_leaf": [50, 100, 200],
+    "model__min_samples_leaf": [100, 200],
 }
 
 

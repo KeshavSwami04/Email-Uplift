@@ -47,11 +47,11 @@ This isolates **persuadable** customers whose visit probability actually increas
 | Model / Baseline | Qini Coef | AUUC Excess | Overall Uplift (pp) | Top 30% Uplift (pp) | Top 30% Diff (pp) | Bootstrap 95% CI (pp) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | S-Learner (LR) | 25.6924 | 0.00393 | 7.650 | 9.148 | +1.498 | [-0.342, 3.643] |
-| S-Learner (RF) | 1.0419 | 0.00029 | 7.650 | 9.229 | +1.579 | [-0.239, 3.497] |
+| S-Learner (RF) | -1.3320 | -0.00008 | 7.650 | 8.696 | +1.046 | [-0.937, 2.794] |
 | **T-Learner (LR)** | **33.7591** | **0.00531** | 7.650 | **10.178** | **+2.528** | **[0.579, 4.648]** |
-| T-Learner (RF) | 3.1515 | 0.00066 | 7.650 | 9.152 | +1.502 | [-0.423, 3.342] |
+| T-Learner (RF) | 4.5807 | 0.00089 | 7.650 | 9.569 | +1.919 | [-0.241, 3.627] |
 | X-Learner (LR/Ridge) | 25.3352 | 0.00402 | 7.650 | 9.890 | +2.240 | [0.153, 4.247] |
-| X-Learner (RF) | 5.0127 | 0.00075 | 7.650 | 8.605 | +0.955 | [-1.079, 3.046] |
+| X-Learner (RF) | 6.0817 | 0.00092 | 7.650 | 8.735 | +1.085 | [-0.981, 3.006] |
 | Random Score (`seed=42`) | 23.8609 | 0.00375 | 7.650 | 9.796 | +2.146 | [0.316, 3.971] |
 | Treat-All (100%) | 0.0000 | 0.00000 | 7.650 | 7.650 | 0.000 | [0.000, 0.000] |
 | Treat-None (0%) | 0.0000 | 0.00000 | 0.000 | 0.000 | -7.650 | N/A |
@@ -60,11 +60,11 @@ This isolates **persuadable** customers whose visit probability actually increas
 | Model / Baseline | Qini Coef | AUUC Excess | Overall Uplift (pp) | Top 30% Uplift (pp) | Top 30% Diff (pp) | Bootstrap 95% CI (pp) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | S-Learner (LR) | 17.8876 | 0.00310 | 4.511 | 6.136 | +1.624 | [-0.293, 3.495] |
-| S-Learner (RF) | 40.9439 | 0.00630 | 4.511 | 6.873 | +2.362 | [0.683, 4.213] |
+| S-Learner (RF) | 42.6317 | 0.00658 | 4.511 | 7.456 | +2.944 | [1.178, 4.742] |
 | T-Learner (LR) | 49.5452 | 0.00763 | 4.511 | 5.543 | +1.031 | [-0.732, 2.875] |
-| T-Learner (RF) | 50.2669 | 0.00780 | 4.511 | 7.268 | +2.756 | [0.961, 4.455] |
-| **X-Learner (LR/Ridge)** | **51.1118** | **0.00788** | 4.511 | **7.391** | **+2.879** | **[1.352, 4.615]** |
-| X-Learner (RF) | 41.0426 | 0.00635 | 4.511 | 5.471 | +0.960 | [-0.924, 2.613] |
+| T-Learner (RF) | 50.2744 | 0.00779 | 4.511 | **7.567** | **+3.055** | **[1.399, 4.828]** |
+| **X-Learner (LR/Ridge)** | **51.1118** | **0.00788** | 4.511 | 7.391 | +2.879 | [1.352, 4.615] |
+| X-Learner (RF) | 40.5211 | 0.00626 | 4.511 | 5.589 | +1.078 | [-0.652, 2.807] |
 | Random Score (`seed=42`) | 11.3059 | 0.00167 | 4.511 | 5.807 | +1.295 | [-0.374, 3.112] |
 | Treat-All (100%) | 0.0000 | 0.00000 | 4.511 | 4.511 | 0.000 | [0.000, 0.000] |
 | Treat-None (0%) | 0.0000 | 0.00000 | 0.000 | 0.000 | -4.511 | N/A |
@@ -74,8 +74,8 @@ This isolates **persuadable** customers whose visit probability actually increas
 ![Womens E-Mail Qini and Uplift Curves](figures/womens_qini_uplift_comparison.png)
 
 ## 9. Business Interpretation
-- **Uncapped email volume:** Because `Mens E-Mail` lifts visits across almost all customers (`+7.650 pp` test lift), sending `Mens E-Mail` to 100% of customers generates the largest total visit volume (~978 incremental visits per 12,784 customers) if email sending cost is negligible.
-- **Constrained budget (20%–30%):** When send volume is capped due to email fatigue, unsubscribe risk, or campaign cost, `Womens E-Mail` exhibits stronger customer heterogeneity. Ranking `Womens E-Mail` customers with `X-Learner (LR/Ridge)` or `T-Learner (RF)` lifts the top-30% response from `4.511 pp` to `7.391 pp` / `7.268 pp` (about 1.6× the average rate).
+- **Uncapped email volume:** Because `Mens E-Mail` raises visits broadly across customer segments (`+7.650 pp` average test lift), sending `Mens E-Mail` to 100% of customers generates the largest total visit volume (~978 incremental visits per 12,784 customers) if email sending cost is negligible.
+- **Constrained budget (20%–30%):** When send volume is capped due to email fatigue, unsubscribe risk, or campaign cost, `Womens E-Mail` exhibits stronger customer heterogeneity. Ranking `Womens E-Mail` customers with `X-Learner (LR/Ridge)` or `T-Learner (RF)` lifts the top-30% response from `4.511 pp` to `7.391 pp` / `7.567 pp` (about 1.6×–1.7× the average rate).
 - **Why `visit` is an imperfect proxy:** Website visits do not measure gross margin, order value, or unsubscribe cost. Production deployment would require per-email cost, profit margin per conversion, and long-term customer retention tracking.
 
 ## 10. Limitations and Assumptions
