@@ -1,0 +1,29 @@
+model,budget_pct,targeted_n,uplift_pp,est_incremental_visits
+S-Learner (LR),10,1278,12.372,158.1
+S-Learner (LR),20,2556,8.944,228.6
+S-Learner (LR),30,3835,9.148,350.8
+S-Learner (LR),50,6392,8.748,559.1
+S-Learner (RF),10,1278,7.412,94.7
+S-Learner (RF),20,2556,9.387,239.9
+S-Learner (RF),30,3835,9.229,353.9
+S-Learner (RF),50,6392,7.569,483.8
+T-Learner (LR),10,1278,17.462,223.2
+T-Learner (LR),20,2556,12.366,316.1
+T-Learner (LR),30,3835,10.178,390.3
+T-Learner (LR),50,6392,8.806,562.9
+T-Learner (RF),10,1278,8.388,107.2
+T-Learner (RF),20,2556,9.832,251.3
+T-Learner (RF),30,3835,9.152,351.0
+T-Learner (RF),50,6392,7.831,500.6
+X-Learner (LR/Ridge),10,1278,17.557,224.4
+X-Learner (LR/Ridge),20,2556,12.379,316.4
+X-Learner (LR/Ridge),30,3835,9.89,379.3
+X-Learner (LR/Ridge),50,6392,8.535,545.6
+X-Learner (RF),10,1278,11.695,149.5
+X-Learner (RF),20,2556,9.814,250.8
+X-Learner (RF),30,3835,8.605,330.0
+X-Learner (RF),50,6392,8.034,513.5
+Random Score (seed=42),10,1278,9.782,125.0
+Random Score (seed=42),20,2556,10.782,275.6
+Random Score (seed=42),30,3835,9.796,375.7
+Random Score (seed=42),50,6392,9.076,580.1
